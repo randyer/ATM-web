@@ -104,3 +104,12 @@ textarea {
 .highlight-checkbox {
   outline: 2px solid red;
 }
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -1112,6 +1112,17 @@
           />
         </div>
 
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">website</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
         <button type="submit" class="submit-btn">Submit</button>
       </form>
       <script>
@@ -1121,6 +1132,13 @@
             event.preventDefault(); // Prevent default form submission
             const submitButton = event.target.querySelector(".submit-btn");
             submitButton.disabled = true; // Disable the submit button to prevent multiple submissions
+
+            // Honeypot filled in: likely a bot. Show an error and skip sending.
+            if (document.getElementById("website").value.trim() !== "") {
+              alert("An error occurred.");
+              submitButton.disabled = false;
+              return;
+            }
 
             const waiverCheckboxes = document.querySelectorAll(
               'input[name="waiver"]'
